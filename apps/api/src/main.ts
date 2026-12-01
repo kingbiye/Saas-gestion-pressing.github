@@ -570,15 +570,25 @@ export async function handleRequest(req: ApiRequest, res: ApiResponse) {
     const start = new Date(`${month}-01T00:00:00.000Z`);
     const end = new Date(start);
     end.setUTCMonth(end.getUTCMonth() + 1);
-    const [depositsInMonth, expensesInMonth] = await Promise.all([
+    const [depositsInMonth, expensesInMonth, depositsAllTime, expensesAllTime] = await Promise.all([
       prisma.deposit.findMany({
         where: { tenantId: current.tenant.id, createdAt: { gte: start, lt: end } },
         include: { service: true, items: true },
       }),
       prisma.expense.findMany({ where: { tenantId: current.tenant.id, incurredAt: { gte: start, lt: end } } }),
+      prisma.deposit.aggregate({
+        where: { tenantId: current.tenant.id },
+        _sum: { priceCents: true },
+      }),
+      prisma.expense.aggregate({
+        where: { tenantId: current.tenant.id },
+        _sum: { amountCents: true },
+      }),
     ]);
     const revenueCents = depositsInMonth.reduce((total, deposit) => total + deposit.priceCents, 0);
     const expensesCents = expensesInMonth.reduce((total, expense) => total + expense.amountCents, 0);
+    const allTimeRevenueCents = depositsAllTime._sum.priceCents ?? 0;
+    const allTimeExpensesCents = expensesAllTime._sum.amountCents ?? 0;
     const popular = new Map<string, { name: string; count: number }>();
     for (const deposit of depositsInMonth) {
       const depositServices = deposit.items.length > 0
@@ -594,6 +604,9 @@ export async function handleRequest(req: ApiRequest, res: ApiResponse) {
       revenueCents,
       expensesCents,
       profitCents: revenueCents - expensesCents,
+      allTimeRevenueCents,
+      allTimeExpensesCents,
+      allTimeProfitCents: allTimeRevenueCents - allTimeExpensesCents,
       topServices: [...popular.values()].sort((a, b) => b.count - a.count),
     });
   }

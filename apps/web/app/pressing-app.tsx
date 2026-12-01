@@ -41,6 +41,9 @@ type Report = {
   revenueCents: number;
   expensesCents: number;
   profitCents: number;
+  allTimeRevenueCents?: number;
+  allTimeExpensesCents?: number;
+  allTimeProfitCents?: number;
   topServices: { name: string; count: number }[];
 };
 type Billing = {
@@ -1455,11 +1458,35 @@ export function PressingApp({ adminPage = false }: { adminPage?: boolean }) {
 
           {view === "overview" && <>
             <div className="stats-grid">
-              <StatCard label="Chiffre d'affaires" value={`${money(report?.revenueCents ?? 0)} FCFA`} detail={monthLabel(month)} />
-              <StatCard label="Dépenses" value={`${money(report?.expensesCents ?? 0)} FCFA`} detail={monthLabel(month)} tone="warm" />
-              <StatCard label="Résultat net" value={`${money(report?.profitCents ?? 0)} FCFA`} detail="Recettes moins dépenses" tone="green" />
+              <StatCard label="Chiffre d'affaires du mois" value={`${money(report?.revenueCents ?? 0)} FCFA`} detail={monthLabel(month)} />
+              <StatCard label="Dépenses du mois" value={`${money(report?.expensesCents ?? 0)} FCFA`} detail={monthLabel(month)} tone="warm" />
+              <StatCard label="Résultat net du mois" value={`${money(report?.profitCents ?? 0)} FCFA`} detail="Recettes moins dépenses" tone="green" />
               <StatCard label="Commandes en cours" value={String(openDeposits)} detail={`${readyDeposits} prête(s) au retrait`} tone="blue" />
             </div>
+            <section className="content-card overview-total-card">
+              <div className="section-title">
+                <div><p className="eyebrow">CUMUL GLOBAL</p><h2>Depuis le début de l’activité</h2></div>
+              </div>
+              <div className="stats-grid overview-total-stats">
+                <StatCard
+                  label="Chiffre d'affaires total"
+                  value={typeof report?.allTimeRevenueCents === "number" ? `${money(report.allTimeRevenueCents)} FCFA` : "—"}
+                  detail={typeof report?.allTimeRevenueCents === "number" ? "Tous les dépôts enregistrés" : "Reconnexion nécessaire pour actualiser"}
+                />
+                <StatCard
+                  label="Dépenses totales"
+                  value={typeof report?.allTimeExpensesCents === "number" ? `${money(report.allTimeExpensesCents)} FCFA` : "—"}
+                  detail={typeof report?.allTimeExpensesCents === "number" ? "Toutes les dépenses enregistrées" : "Reconnexion nécessaire pour actualiser"}
+                  tone="warm"
+                />
+                <StatCard
+                  label="Résultat net total"
+                  value={typeof report?.allTimeProfitCents === "number" ? `${money(report.allTimeProfitCents)} FCFA` : "—"}
+                  detail={typeof report?.allTimeProfitCents === "number" ? "Recettes totales moins dépenses" : "Reconnexion nécessaire pour actualiser"}
+                  tone="green"
+                />
+              </div>
+            </section>
             <div className="overview-grid">
               <section className="content-card">
                 <div className="section-title"><div><p className="eyebrow">DERNIÈRES COMMANDES</p><h2>Suivi des dépôts</h2></div><button className="text-button" onClick={() => setView("deposits")}>Voir tout →</button></div>
