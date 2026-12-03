@@ -1867,7 +1867,8 @@ export function PressingApp({ adminPage = false }: { adminPage?: boolean }) {
                 <li><strong>Enregistrez les commandes.</strong> Dans « Dépôts », renseignez le client, choisissez les articles et quantités, puis indiquez la date de retrait, le casier et l’état du paiement si nécessaire.</li>
                 <li><strong>Suivez le travail.</strong> Retrouvez les commandes dans la liste des dépôts, faites évoluer leur état et mettez à jour le paiement. Le reçu peut être téléchargé depuis la commande.</li>
                 <li><strong>Notez vos dépenses.</strong> Dans « Dépenses », enregistrez les frais du pressing pour les inclure dans le suivi financier.</li>
-                <li><strong>Consultez votre activité.</strong> La « Vue d’ensemble » présente les principaux chiffres et dernières commandes. « Rapports » détaille les recettes, dépenses, résultat net et prestations du mois.</li>
+                <li><strong>Consultez votre activité.</strong> La « Vue d’ensemble » présente les chiffres du mois, le cumul global et les dernières commandes. « Rapports » détaille les recettes, dépenses, résultat net et prestations de la période choisie.</li>
+                <li><strong>Simulez une épargne.</strong> Dans « Technique d’épargne », choisissez un client ou renseignez ses informations, indiquez l’objectif, le montant à mettre de côté et la fréquence, puis consultez la durée estimée pour atteindre l’objectif.</li>
                 <li><strong>Personnalisez votre espace.</strong> Dans « Paramètres », choisissez le thème, le style et le logo de votre boutique. Vous pouvez aussi contacter l’administrateur pour obtenir de l’aide ou renouveler votre accès.</li>
               </ol>
               <p className="app-guide-note">
