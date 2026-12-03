@@ -417,8 +417,6 @@ export function PressingApp({ adminPage = false }: { adminPage?: boolean }) {
   const [expenseAmount, setExpenseAmount] = useState("");
   const [clockNow, setClockNow] = useState(0);
   const [headerTime, setHeaderTime] = useState(() => new Date());
-  const isPreviousMonth = month < new Date().toISOString().slice(0, 7);
-
   const refreshBusiness = useCallback(async (selectedMonth = month) => {
     const shopRevisionAtStart = shopSettingsRevision.current;
     const [billingStatus, shopSettings] = await Promise.all([
@@ -1459,7 +1457,7 @@ export function PressingApp({ adminPage = false }: { adminPage?: boolean }) {
 
           {view === "overview" && <>
             <div className="stats-grid">
-              {!isPreviousMonth && <StatCard label="Chiffre d'affaires du mois" value={`${money(report?.revenueCents ?? 0)} FCFA`} detail={monthLabel(month)} />}
+              <StatCard label="Chiffre d'affaires du mois" value={`${money(report?.revenueCents ?? 0)} FCFA`} detail={monthLabel(month)} />
               <StatCard label="Dépenses du mois" value={`${money(report?.expensesCents ?? 0)} FCFA`} detail={monthLabel(month)} tone="warm" />
               <StatCard label="Résultat net du mois" value={`${money(report?.profitCents ?? 0)} FCFA`} detail="Recettes moins dépenses" tone="green" />
               <StatCard label="Commandes en cours" value={String(openDeposits)} detail={`${readyDeposits} prête(s) au retrait`} tone="blue" />
@@ -1749,7 +1747,7 @@ export function PressingApp({ adminPage = false }: { adminPage?: boolean }) {
           {view === "reports" && <section className="content-card report-card">
             <div className="section-title"><div><p className="eyebrow">PERFORMANCE</p><h2>Rapport d'activité</h2></div><label className="month-picker">Période<input type="month" value={month} disabled={!isOnline} onChange={(event) => setMonth(event.target.value)} /></label></div>
             <h3 className="report-month">{monthLabel(month)}</h3>
-            <div className="stats-grid report-stats">{!isPreviousMonth && <StatCard label="Chiffre d'affaires" value={`${money(report?.revenueCents ?? 0)} FCFA`} detail="Dépôts enregistrés" />}<StatCard label="Dépenses" value={`${money(report?.expensesCents ?? 0)} FCFA`} detail="Dépenses déclarées" tone="warm" /><StatCard label="Résultat net" value={`${money(report?.profitCents ?? 0)} FCFA`} detail="Chiffre d'affaires − dépenses" tone="green" /></div>
+            <div className="stats-grid report-stats"><StatCard label="Chiffre d'affaires" value={`${money(report?.revenueCents ?? 0)} FCFA`} detail="Dépôts enregistrés" /><StatCard label="Dépenses" value={`${money(report?.expensesCents ?? 0)} FCFA`} detail="Dépenses déclarées" tone="warm" /><StatCard label="Résultat net" value={`${money(report?.profitCents ?? 0)} FCFA`} detail="Chiffre d'affaires − dépenses" tone="green" /></div>
             <div className="report-services"><div className="section-title"><div><p className="eyebrow">ACTIVITÉ</p><h2>Prestations les plus demandées</h2></div></div>{report?.topServices.length ? report.topServices.map((service, index) => <div className="popular-row" key={service.name}><span className="popular-rank">{String(index + 1).padStart(2, "0")}</span><strong>{service.name}</strong><span>{service.count} pièce(s)</span></div>) : <p className="empty-state">Aucune prestation enregistrée pour ce mois.</p>}</div>
           </section>}
 
